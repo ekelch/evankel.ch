@@ -11,7 +11,7 @@
         height: 100vh;
         width: 100vw;
         margin: auto;
-        background-color: #fceaff;
+        background-color: hsl(0 5% 90%);
     }
     .iframe-contain > iframe {
         height: 100%;

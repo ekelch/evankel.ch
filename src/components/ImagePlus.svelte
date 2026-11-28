@@ -69,6 +69,8 @@
 
     .img-btn {
         all: unset;
+        flex: 1;
+
     }
 
     .default-img {

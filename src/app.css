@@ -1,0 +1,11 @@
+.plaintext-btn {
+    all: unset;
+    cursor: pointer;
+    font-family: monospace;
+    font-size: 16px;
+    text-justify: distribute;
+}
+
+.plaintext-btn:hover {
+    font-weight: bold;
+}

@@ -1,9 +1,20 @@
 <script lang="ts">
     import favicon from "$lib/assets/icons/svelte.png"
+    import "../app.css"
     import {page} from "$app/state"
-    import {goto} from "$app/navigation";
+    import {goto, onNavigate} from "$app/navigation";
 
     let { children } = $props();
+
+    onNavigate(navigation => {
+        if (!document.startViewTransition) return;
+        return new Promise(resolve => {
+            document.startViewTransition(async () => {
+                resolve()
+                await navigation.complete
+            })
+        })
+    })
 
     let paths = $derived.by(() => {
         if (!page.route.id || page.route.id === "/")
@@ -12,9 +23,13 @@
     })
 
     function handlePathClick(pathIndex: number) {
-        if (pathIndex == 0)
-            window.location.href = "/"
-        goto(paths.slice(0, pathIndex + 1).join('/'))
+        if (pathIndex == 0) {
+            goto("/")
+        } else if (pathIndex === paths.length - 1) {
+            return
+        } else {
+            goto(paths.slice(0, pathIndex + 1).join('/'))
+        }
     }
 </script>
 
@@ -38,31 +53,35 @@
 
 <style>
     :global(html) {
-        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        font-family: monospace;
     }
     :global(body) {
         margin: 0;
     }
 
+    :global(p) {
+        font-size: 18px;
+    }
+
     .nav-header {
         display: flex;
-        background-color: #CFB9A5;
+        background-color: hsl(120 4% 90%);
         padding: 4px 6px 2px;
         gap: 16px;
+        height: 36px;
+        border-bottom: 1px solid hsl(0 0 0/30%);
     }
 
     .nav-paths {
         margin: 0;
-        color: white;
         display: flex;
         gap: 1px;
     }
 
     .path {
         all: unset;
-        color: hsl(200 50% 80%);
-        font-weight: normal;
-        text-shadow: 1px 1px 1px black;
+        color: hsl(200 20% 30%);
+        text-shadow: 2px 2px 3px hsl(0 0 30%/50%);
         font-size: 22px;
         user-select: none;
     }
@@ -86,5 +105,33 @@
 
     .path:last-child:after {
         content: ""
+    }
+
+    @keyframes rotate-old {
+        from {
+            transform: translate3d(0,0,0);
+        }
+        to {
+            transform: translate3d(-100%, 0, 0);
+        }
+    }
+
+    @keyframes rotate-new {
+        from {
+            transform: translate3d(100%,0,0);
+        }
+        to {
+            transform: translate3d(0, 0, 0);
+        }
+    }
+
+    :root::view-transition-old(root) {
+        animation:
+                600ms ease-in-out forwards rotate-old;
+    }
+
+    :root::view-transition-new(root) {
+        animation:
+                600ms ease-in-out forwards rotate-new;
     }
 </style>

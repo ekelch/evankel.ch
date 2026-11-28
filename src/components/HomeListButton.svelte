@@ -27,31 +27,21 @@
 
 <style>
     .dropdown {
-        border: none;
+        all: unset;
         cursor: pointer;
-        min-height: 44px;
-        min-width: 200px;
-        background: hsl(180 10% 70%);
-
         font-family: monospace;
         font-size: 18px;
-        box-shadow: 2px 2px 2px hsl(0 0 0/50%);
-        border-radius: 2px;
     }
 
     .dropdown:hover {
-        background: hsl(190 17% 76%);
-        box-shadow: 3px 3px 2px hsl(0 0 15%);
         font-weight: bold;
     }
 
-    .expanded{
-        background: hsl(190 17% 76%);
-        box-shadow: 3px 3px 2px hsl(0 0 15%);
+    .expanded:hover{
         font-weight: bold;
     }
 
-    .expanded:hover::after {
+    .expanded::after {
         content: " ✕"
     }
 
