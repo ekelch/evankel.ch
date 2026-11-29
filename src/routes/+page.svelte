@@ -56,6 +56,7 @@
             {/if}
         </div>
     </div>
+    <div class="side-box"></div>
 </div>
 
 
@@ -66,16 +67,12 @@
         overflow-x: hidden;
         background-color: hsl(30 5% 90%);
         display: flex;
-        flex-direction: column;
 	}
 
     .side-box {
-        position: fixed;
-        z-index: 5;
-        left: 40px;
         width: 80px;
         height: 100vh;
-        background-color: hsl(0 0 10%);
+        background-color: hsl(0 10% 15%);
     }
 
     .home-content {

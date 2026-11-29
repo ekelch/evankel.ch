@@ -4,6 +4,8 @@
     font-family: monospace;
     font-size: 16px;
     text-justify: distribute;
+    width: fit-content;
+    user-select: none;
 }
 
 .plaintext-btn:hover {
