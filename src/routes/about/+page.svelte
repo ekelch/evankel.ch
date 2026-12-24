@@ -11,7 +11,7 @@ import AboutMainOptions from "./AboutMainOptions.svelte";
     #about-container {
         display: flex;
         font-family: monospace;
-        background-color: hsl(30 5% 90%);
+        background-color: hsl(30 20% 90%);
         min-height: calc(100vh - 44px);
     }
 </style>

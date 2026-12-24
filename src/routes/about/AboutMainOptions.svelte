@@ -1,6 +1,6 @@
 <script lang="ts">
     import AboutSubOption from "./AboutSubOption.svelte";
-    import {AboutMenus, type AboutMenuInfo} from "./aboutTypes";
+    import {AboutMenus} from "./aboutTypes";
     import { flip } from "../../util/CustomTransition.svelte";
 
     let activeMenu: string|undefined = $state(undefined)
@@ -11,7 +11,7 @@
 
 </script>
 
-<div class="about-main-container">
+<div class="about-main-container" class:activeMenu>
     <h2 class="about-header">About</h2>
     <div class="about-grid-container">
         {#if activeMenu}
@@ -35,10 +35,15 @@
 
 <style>
     .about-main-container {
-        width: 50%;
+        width: clamp(240px, 30%, 600px);
         margin: 0 auto auto;
         display: flex;
         flex-direction: column;
+        transition: width 500ms ease-in-out;
+    }
+
+    .activeMenu {
+        width: clamp(680px, 50%, 1200px);
     }
 
     .about-header {
@@ -56,7 +61,7 @@
         height: fit-content;
         display: grid;
         padding: 20px;
-        background-color: hsl(240 25% 90%);
+        background-color: hsl(30 15% 95%);
         border: 1px solid hsl(0 0 50%);
         overflow: hidden;
     }

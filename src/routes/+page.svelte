@@ -36,7 +36,6 @@
 </script>
 
 <div id="app">
-    <div class="side-box"></div>
     <div class="home-content">
         <NameHeader />
         <div class="apps-list-container">
@@ -56,7 +55,6 @@
             {/if}
         </div>
     </div>
-    <div class="side-box"></div>
 </div>
 
 
@@ -65,15 +63,9 @@
         position: absolute;
         inset: 0;
         overflow-x: hidden;
-        background-color: hsl(30 5% 90%);
+        background-color: hsl(30 20% 90%);
         display: flex;
 	}
-
-    .side-box {
-        width: 80px;
-        height: 100vh;
-        background-color: hsl(0 10% 15%);
-    }
 
     .home-content {
         width: clamp(500px, 40%, 800px);

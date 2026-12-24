@@ -3,6 +3,7 @@
     import "../app.css"
     import {page} from "$app/state"
     import {goto, onNavigate} from "$app/navigation";
+    import {fly} from "svelte/transition";
 
     let { children } = $props();
 
@@ -40,7 +41,7 @@
 </svelte:head>
 
 {#if paths.length}
-    <div class="nav-header">
+    <div class="nav-header" in:fly={{duration: 500, delay: 100, x: 1000}}>
         <div class="nav-paths">
             {#each paths as path, i}
                 <button class="path" onclick={() => handlePathClick(i)}>{i ? path : 'home'}</button>
@@ -57,6 +58,7 @@
     }
     :global(body) {
         margin: 0;
+        background-color: hsl(30 20% 90%);
     }
 
     :global(p) {
@@ -65,7 +67,7 @@
 
     .nav-header {
         display: flex;
-        background-color: hsl(120 4% 90%);
+        background-color: hsl(30 20% 95%);
         padding: 4px 6px 2px;
         gap: 16px;
         height: 36px;
@@ -73,7 +75,7 @@
     }
 
     .nav-paths {
-        margin: 0;
+        margin: 0 auto;
         display: flex;
         gap: 1px;
     }
@@ -82,7 +84,7 @@
         all: unset;
         color: hsl(200 20% 30%);
         text-shadow: 2px 2px 3px hsl(0 0 30%/50%);
-        font-size: 22px;
+        font-size: 18px;
         user-select: none;
     }
 

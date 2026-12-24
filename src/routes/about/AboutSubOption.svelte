@@ -1,5 +1,4 @@
 <script lang="ts">
-    import {fly} from "svelte/transition";
     import {AboutMenus} from "./aboutTypes";
     interface Props {
         activeMenu: string
@@ -7,12 +6,12 @@
     }
 
     let {activeMenu, closeMenu}: Props = $props()
+    let SubComponent = $derived(AboutMenus[activeMenu].component)
 </script>
 
 <div class="sub-container">
     <button class="plaintext-btn" onclick={closeMenu}>&laquo; back</button>
-    <h4 class="sub-header-text">{AboutMenus[activeMenu].header}</h4>
-    <p class="sub-content" in:fly={{x:-100, duration: 500, delay: 400}}>{@html AboutMenus[activeMenu].description}</p>
+    <SubComponent />
 </div>
 
 <style>
@@ -27,9 +26,5 @@
         font-size: 16px;
         text-align: center;
         margin: 0 0 16px;
-    }
-
-    .sub-content :global(p) {
-        font-size: 14px;
     }
 </style>
