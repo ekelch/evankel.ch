@@ -11,7 +11,9 @@
     let expanded: boolean = $derived(menuOption === selected);
 
     function handleOnClick() {
-        expanded = !expanded;
+        if (!['resume', 'about'].includes(menuOption)) {
+            expanded = !expanded;
+        }
         clicked();
     }
 

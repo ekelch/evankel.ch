@@ -5,6 +5,7 @@
         title: string;
         description?: string | undefined;
         minY?: number;
+        navTo?: string;
     }
 
     let {
@@ -12,16 +13,25 @@
         alt,
         title,
         description = undefined,
-        minY = 100
+        minY = 100,
+        navTo,
     }: Props = $props();
 
     let showModal: boolean = $state(false)
+
+    function handleImgClicked() {
+        if (navTo) {
+            window.open(navTo, "_blank")
+        } else {
+            toggleModal()
+        }
+    }
 
     function toggleModal() {
         showModal = !showModal
     }
 
-    function onKeyPress(e: any) {
+    function onkeydown(e: any) {
         if (e.key === 'Escape' && showModal) {
             toggleModal()
         }
@@ -30,7 +40,7 @@
 
 <div class="img-plus-container">
     <h3>{title}</h3>
-    <button class="img-btn" onclick={toggleModal}>
+    <button class="img-btn" onclick={handleImgClicked}>
         <img class="default-img" {src} {alt} style="min-height: {minY}px"/>
     </button>
     {#if description}
@@ -50,34 +60,35 @@
     {/if}
 </div>
 
-<svelte:window on:keydown={onKeyPress} />
+<svelte:window {onkeydown} />
 
 <style lang="css">
     h3 {
         margin: 0 32px;
+        font-size: 20px;
     }
     p {
-        margin: -4px 32px 0;
+        margin: 0 32px;
+        font-size: 14px;
     }
     .img-plus-container {
         flex: 1;
         min-width: 0;
         display: flex;
         flex-direction: column;
+        gap: 6px;
         text-align: center;
     }
 
     .img-btn {
         all: unset;
         flex: 1;
-
     }
 
     .default-img {
         width: 100%;
-        margin: 8px;
-        object-fit: contain;
         cursor: pointer;
+        box-shadow: 4px 4px 4px hsl(0 0 50%);
     }
 
     .modal::before {

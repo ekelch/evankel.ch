@@ -1,5 +1,5 @@
 <script>
-    import brPrev from "/src/lib/assets/images/bradleyPreview.jpg"
+    import brPrev from "/src/lib/assets/images/bradleysite/bradleyPreview.jpg"
 </script>
 
 <div id="fiona-container">

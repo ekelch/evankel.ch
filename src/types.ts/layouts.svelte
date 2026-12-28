@@ -1,6 +1,6 @@
 <script module lang="ts">
 
-    export type menuOptions = '' | 'about' | 'websites' | 'projects' | 'other'
+    export type menuOptions = '' | 'about' | 'resume' | 'websites' | 'projects' | 'other'
 
 	export type icon = {
         displayName: string;

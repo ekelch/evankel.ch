@@ -11,6 +11,7 @@
     import HomeListExpanded from "../components/HomeListExpanded.svelte";
     import NameHeader from "../components/NameHeader.svelte";
     import {fly} from "svelte/transition";
+    import {goto} from "$app/navigation";
 
 
     let icons: icon[] = $state([
@@ -30,7 +31,13 @@
     let openedMenu: menuOptions = $state('')
 
     function handleMenuItemClicked(item: menuOptions) {
-        openedMenu = openedMenu === item ? '' : item
+        if (item === 'about') {
+            goto("/about")
+        } else if (item === 'resume') {
+            goto("/resume")
+        } else {
+            openedMenu = openedMenu === item ? '' : item
+        }
     }
 
 </script>
@@ -47,6 +54,7 @@
                 <div class="app-icons" in:fly={{x: 150}} out:fly={{x: -150}}>
                     <div class="icons-inner">
                         <HomeListButton menuOption='about' selected={openedMenu} clicked={() => handleMenuItemClicked('about')} />
+                        <HomeListButton menuOption='resume' selected={openedMenu} clicked={() => handleMenuItemClicked('resume')} />
                         <HomeListButton menuOption='websites' selected={openedMenu} clicked={() => handleMenuItemClicked('websites')} />
                         <HomeListButton menuOption='projects' selected={openedMenu} clicked={() => handleMenuItemClicked('projects')} />
                         <HomeListButton menuOption='other' selected={openedMenu} clicked={() => handleMenuItemClicked('other')} />
