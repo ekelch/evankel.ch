@@ -4,7 +4,6 @@
         alt: string;
         title: string;
         description?: string | undefined;
-        minY?: number;
         navTo?: string;
     }
 
@@ -13,7 +12,6 @@
         alt,
         title,
         description = undefined,
-        minY = 100,
         navTo,
     }: Props = $props();
 
@@ -41,7 +39,7 @@
 <div class="img-plus-container">
     <h3>{title}</h3>
     <button class="img-btn" onclick={handleImgClicked}>
-        <img class="default-img" {src} {alt} style="min-height: {minY}px"/>
+        <img class="default-img" {src} {alt}/>
     </button>
     {#if description}
         <p>{description}</p>
@@ -67,16 +65,18 @@
         margin: 0 32px;
         font-size: 20px;
     }
+
     p {
         margin: 0 32px;
         font-size: 14px;
     }
+
     .img-plus-container {
         flex: 1;
         min-width: 0;
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 10px;
         text-align: center;
     }
 
@@ -87,6 +87,7 @@
 
     .default-img {
         width: 100%;
+        min-height: 100%;
         cursor: pointer;
         box-shadow: 4px 4px 4px hsl(0 0 50%);
     }

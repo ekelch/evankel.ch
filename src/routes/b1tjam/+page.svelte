@@ -31,8 +31,8 @@ import gameplay from "$lib/assets/godotJam/gameplay.gif"
     <h2>Shaders</h2>
     <p>I used both vertex and fragment shaders in this game. Vertex shaders allowed me to animating the floating flower pickups (hovering up and down) as well as the swaying flowers side to side. I also used a global fragment shader to draw the 2 changing colors of the game over time based on player height</p>
     <div class="side-by-side">
-        <ImagePlus title="Flower Pickup" description="Vertex shader moving every vertex a uniform amount on the y-axis as a function of sin(time)" src={pickup} alt="" minY={120}/>
-        <ImagePlus title="Platform" description="Vertex shader used to alter x displacement as function of y displacement and sin(time)" src={platform} alt="" minY={150}/>
+        <ImagePlus title="Flower Pickup" description="Vertex shader moving every vertex a uniform amount on the y-axis as a function of sin(time)" src={pickup} alt=""/>
+        <ImagePlus title="Platform" description="Vertex shader used to alter x displacement as function of y displacement and sin(time)" src={platform} alt=""/>
     </div>
 
     <br/>
